@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coze Web SDK</title>
+</head>
+<body>
+
+<div id="chat"></div>
+
+<script src="https://lf-cdn.coze.cn/obj/unpkg/latest/coze/web-sdk/dist/js-umd/index.min.js"></script>
+
+<script>
+cozeWebSDK.init({
+  projectId: '7632159499398692864',
+
+  // ❗ 改这里：不再写死 token
+  refreshToken: async () => {
+    const res = await fetch('/api/token');
+    const data = await res.json();
+    return data.token;
+  }
+});
+
+cozeWebSDK.createChat({
+  container: document.getElementById('chat'),
+});
+</script>
+
+</body>
+</html>
